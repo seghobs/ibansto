@@ -1,6 +1,25 @@
-# Flask İBAN Çözümleme Uygulaması
+# 🏦 Flask İBAN Çözümleme Uygulaması
 
-Bu proje, Türkiye İBAN numaralarını çözümleyen Flask tabanlı bir web uygulamasıdır. PHP versiyonundan Python Flask'a dönüştürülmüştür.
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Flask](https://img.shields.io/badge/Flask-3.0.0-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Theme](https://img.shields.io/badge/Theme-Dark-purple)
+
+Modern, animasyonlu ve dark tema tasarımlı Türkiye İBAN numarası çözümleme uygulaması. 70'ten fazla Türk bankasını destekler.
+
+## 📸 Ekran Görüntüleri
+
+🌙 **Dark Theme Interface**
+- Modern gradient arkaplan
+- Glassmorphism kartlar
+- Smooth animasyonlar
+- Responsive tasarım
+
+## ✨ Demo
+
+```
+http://localhost:5000
+```
 
 ## 🎯 Özellikler
 
@@ -117,6 +136,28 @@ flask-iban-cozumleme/
 - `SECRET_KEY`: Session güvenliği için gizli anahtar
 - `SESSION_TYPE`: Session saklama tipi
 - `DATABASE`: Veritabanı ayarları (şu an kullanılmıyor)
+
+## 🛠 Teknolojiler
+
+### Backend
+- **Python 3.8+**
+- **Flask 3.0.0** - Web framework
+- **Flask-Session** - Session yönetimi
+- **Werkzeug** - WSGI utility library
+
+### Frontend
+- **HTML5 & CSS3**
+- **JavaScript (jQuery)**
+- **Bootstrap 4.5.2** - UI framework
+- **Font Awesome 6.4.0** - İkonlar
+- **SweetAlert2** - Modern alert kutuları
+- **Google Fonts (Inter)** - Typography
+
+### Design
+- **Dark Theme** - Modern dark gradient tema
+- **Glassmorphism** - Cam efekti kartlar
+- **CSS Animations** - Smooth geçişler
+- **Responsive Design** - Tüm cihazlarda uyumlu
 
 ## 📚 API Kullanımı
 
