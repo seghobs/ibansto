@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İBAN Çözümleme | Modern Dark Theme</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated Particles -->
+    <div class="particle" style="width: 10px; height: 10px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="width: 15px; height: 15px; top: 60%; left: 80%; animation-delay: 2s;"></div>
+    <div class="particle" style="width: 8px; height: 8px; top: 40%; left: 60%; animation-delay: 4s;"></div>
+    <div class="particle" style="width: 12px; height: 12px; top: 80%; left: 30%; animation-delay: 6s;"></div>
+    <div class="particle" style="width: 6px; height: 6px; top: 10%; left: 90%; animation-delay: 8s;"></div>
+    <div class="container mt-5">
+        <div class="iban-container">
+            <div class="iban-info">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-info-circle"></i> İBAN Çözümleme</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-content">
+                            <div class="feature-box">
+                                <i class="fas fa-shield-alt feature-icon"></i>
+                                <h5>Güvenli İşlem</h5>
+                                <p>Verileriniz güvenle işlenir ve saklanmaz.</p>
+                            </div>
+                            <div class="feature-box">
+                                <i class="fas fa-bolt feature-icon"></i>
+                                <h5>Hızlı Sonuç</h5>
+                                <p>Anlık İBAN çözümleme ve doğrulama.</p>
+                            </div>
+                            <div class="feature-box">
+                                <i class="fas fa-university feature-icon"></i>
+                                <h5>70+ Banka</h5>
+                                <p>Türkiye'deki tüm bankaları destekler.</p>
+                            </div>
+                        </div>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+                        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 20px;">
+                            <i class="fas fa-lock" style="margin-right: 5px;"></i>
+                            Tüm işlemler SSL ile korunmaktadır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="iban-form">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calculator"></i> İBAN Analizi</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="ibanForm">
+                            <div class="form-group">
+                                <label for="iban">
+                                    <i class="fas fa-credit-card"></i> İBAN Numarası
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" 
+                                           class="form-control" 
+                                           id="iban" 
+                                           placeholder="TR00 0000 0000 0000 0000 0000 00" 
+                                           maxlength="32"
+                                           required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                                <small class="form-text" style="color: var(--text-secondary); margin-top: 10px;">
+                                    <i class="fas fa-info-circle"></i> Türkiye İBAN numarası 26 haneden oluşur.
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-search"></i> Çözümle
+                                </span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i> İşleniyor...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card result-card" id="result" style="display: none;">
+                    <div class="card-body">
+                        <h4><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Analiz Sonuçları</h4>
+                        <hr>
+                        <div class="result-item">
+                            <p>
+                                <strong><i class="fas fa-university"></i> Banka Adı:</strong>
+                                <span id="bankName" class="result-value"></span>
+                            </p>
+                        </div>
+                        <div class="result-item">
+                            <p>
+                                <strong><i class="fas fa-hashtag"></i> Banka Kodu:</strong>
+                                <span id="bankCode" class="result-value"></span>
+                            </p>
+                        </div>
+                        <div class="result-item">
+                            <p>
+                                <strong><i class="fas fa-user"></i> Hesap No:</strong>
+                                <span id="accountNumber" class="result-value"></span>
+                            </p>
+                        </div>
+                        <div class="result-item">
+                            <p>
+                                <strong><i class="fas fa-barcode"></i> İBAN:</strong>
+                                <span id="ibanP" class="result-value" style="font-family: monospace;"></span>
+                            </p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="copyIBAN()" style="margin-top: 15px;">
+                            <i class="fas fa-copy"></i> İBAN'i Kopyala
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Auto format IBAN input
+        $('#iban').on('input', function() {
+            let value = $(this).val().replace(/\s/g, '').toUpperCase();
+            let formatted = value.match(/.{1,4}/g);
+            if (formatted) {
+                $(this).val(formatted.join(' '));
+            }
+        });
+
+        // Form submission
+        $('#ibanForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            const iban = $('#iban').val().replace(/\s/g, '');
+            const submitBtn = $('#submitBtn');
+            
+            // Show loading state
+            submitBtn.find('.btn-text').hide();
+            submitBtn.find('.btn-loading').show();
+            submitBtn.prop('disabled', true);
+            
+            // Hide previous results with animation
+            $('#result').fadeOut(200);
+
+            $.ajax({
+                url: '/',
+                method: 'POST',
+                data: { iban: iban },
+                success: function(response) {
+                    setTimeout(() => {
+                        // Populate results with animation
+                        $('#bankName').hide().text(response.bank_name).fadeIn(300);
+                        $('#bankCode').hide().text(response.bank_code).fadeIn(400);
+                        $('#accountNumber').hide().text(response.account_number).fadeIn(500);
+                        $('#ibanP').hide().text(response.iban).fadeIn(600);
+                        
+                        // Show result card with animation
+                        $('#result').fadeIn(500);
+                        
+                        // Success notification
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Başarılı!',
+                            text: 'İBAN başarıyla çözümlendi.',
+                            timer: 2000,
+                            showConfirmButton: false,
+                            background: 'rgba(15, 12, 41, 0.95)',
+                            color: '#fff',
+                            customClass: {
+                                popup: 'swal-dark-theme'
+                            }
+                        });
+                    }, 500);
+                },
+                error: function(xhr) {
+                    const response = xhr.responseJSON;
+                    if (response && response.error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: response.error,
+                            background: 'rgba(15, 12, 41, 0.95)',
+                            color: '#fff',
+                            confirmButtonColor: '#7c3aed',
+                            customClass: {
+                                popup: 'swal-dark-theme'
+                            }
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Bir hata oluştu!',
+                            text: 'Lütfen daha sonra tekrar deneyin.',
+                            background: 'rgba(15, 12, 41, 0.95)',
+                            color: '#fff',
+                            confirmButtonColor: '#7c3aed',
+                            customClass: {
+                                popup: 'swal-dark-theme'
+                            }
+                        });
+                    }
+                    $('#result').hide();
+                },
+                complete: function() {
+                    // Reset button state
+                    setTimeout(() => {
+                        submitBtn.find('.btn-text').show();
+                        submitBtn.find('.btn-loading').hide();
+                        submitBtn.prop('disabled', false);
+                    }, 500);
+                }
+            });
+        });
+        
+        // Copy IBAN function
+        function copyIBAN() {
+            const ibanText = $('#ibanP').text();
+            if (ibanText) {
+                navigator.clipboard.writeText(ibanText).then(function() {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Kopyalandı!',
+                        text: 'İBAN panoya kopyalandı.',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        background: 'rgba(15, 12, 41, 0.95)',
+                        color: '#fff',
+                        customClass: {
+                            popup: 'swal-dark-theme'
+                        }
+                    });
+                });
+            }
+        }
+        
+        // Add floating animation to cards on load
+        $(document).ready(function() {
+            $('.card').each(function(index) {
+                $(this).css('animation-delay', (index * 0.1) + 's');
+            });
+        });
+    </script>
+
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
